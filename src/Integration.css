@@ -1,0 +1,115 @@
+.integrated-opening{position:fixed;inset:0;width:100%;height:100%;border:0;display:block;background:#0b0d1b}
+.integrated-cake{position:fixed;inset:0;z-index:2;overflow:hidden;background:transparent;pointer-events:none}
+.integrated-cake>.loader-wrapper{position:fixed;inset:0;width:100%;height:100dvh;background:transparent;transition:opacity .85s ease;transform:none}
+.integrated-cake .slide-up-fade-out{opacity:0;visibility:visible;transform:none}
+/* Keep the actual SVG's 200×500 coordinate system (including the aligned CSS candle).
+   Center the visible cake + candle + flame (y=356..480, midpoint y=418 = 83.6%) dead-center. */
+.integrated-cake #CakeWrapper{position:absolute;left:50%;top:50%;width:200px;height:500px;margin:0;
+  transform:translate(-50%,-83.6%) scale(1.45);transform-origin:50% 83.6%}
+@media(max-width:600px){.integrated-cake #CakeWrapper{transform:translate(-50%,-83.6%) scale(1.22)}}
+@media(max-width:380px){.integrated-cake #CakeWrapper{transform:translate(-50%,-83.6%) scale(1.05)}}
+@media(max-height:500px){.integrated-cake #CakeWrapper{transform:translate(-50%,-83.6%) scale(.85)}}
+.embedded-cake-greeting{
+  position:fixed;left:50%;top:calc(50% + 110px);z-index:5;width:min(92vw,560px);
+  transform:translateX(-50%);text-align:center;pointer-events:none;
+  opacity:0;animation:embedded-greeting-in 1.1s cubic-bezier(.22,.8,.24,1) 2.2s forwards
+}
+.embedded-cake-greeting__text{
+  margin:0;font-family:'Dancing Script',cursive;font-weight:700;
+  font-size:clamp(1.85rem,6vw,3.15rem);line-height:1.2;letter-spacing:.01em;
+  color:#fff1d6;text-wrap:balance;
+  text-shadow:0 2px 18px rgba(255,178,91,.5),0 0 36px rgba(232,87,123,.32)
+}
+@keyframes embedded-greeting-in{
+  from{opacity:0;transform:translate(-50%,16px) scale(.96)}
+  to{opacity:1;transform:translate(-50%,0) scale(1)}
+}
+@media(max-width:600px){.embedded-cake-greeting{top:calc(50% + 94px)}}
+@media(max-width:380px){.embedded-cake-greeting{top:calc(50% + 82px)}}
+@media(max-height:500px){.embedded-cake-greeting{top:calc(50% + 66px)}.embedded-cake-greeting__text{font-size:clamp(1.4rem,4.5vw,2.1rem)}}
+@media(prefers-reduced-motion:reduce){.embedded-cake-greeting{animation:embedded-greeting-fade .3s ease 1.2s forwards}@keyframes embedded-greeting-fade{to{opacity:1}}}
+/* Persistent background music control after entering the main pages */
+.bg-music-toggle{
+  position:fixed;top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));z-index:9990;
+  display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;
+  border:1.5px solid rgba(59,43,43,.32);background:rgba(255,250,240,.88);color:#3b2b2b;
+  font-family:'Sriracha','Inter',system-ui,sans-serif;font-size:13px;line-height:1;
+  box-shadow:0 4px 14px rgba(0,0,0,.14);backdrop-filter:blur(6px);cursor:pointer;
+  transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease
+}
+.bg-music-toggle:hover,.bg-music-toggle:focus-visible{transform:translateY(-1px);background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.bg-music-toggle:focus-visible{outline:2px solid #8b0000;outline-offset:2px}
+.bg-music-toggle.is-playing .bg-music-toggle__icon{display:inline-block;animation:music-note-bob 1.8s ease-in-out infinite}
+@keyframes music-note-bob{0%,100%{transform:translateY(0) rotate(-6deg)}50%{transform:translateY(-2px) rotate(6deg)}}
+@media(max-width:480px){.bg-music-toggle{padding:6px 10px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){.bg-music-toggle.is-playing .bg-music-toggle__icon{animation:none}}
+
+/* The original source screen occupies the initial rectangle. Use clip-path so the real homepage
+   expands smoothly without distorting its aspect ratio on phones or widescreen displays. */
+.integrated-world{width:100%;min-height:100dvh;position:relative}
+.integrated-world.is-projecting{position:fixed;inset:0;z-index:20;width:100%;height:100%;overflow:hidden;
+  transform-origin:center center;background:var(--color-pink,#feecea);
+  animation:projector-screen-zoom 1.8s cubic-bezier(.65,.05,.25,1) both;
+  will-change:clip-path,opacity,transform;pointer-events:none}
+@keyframes projector-screen-zoom{
+  0%{
+    opacity:0;
+    clip-path:inset(var(--project-y) calc(100% - var(--project-x) - var(--project-w) * 100%) calc(100% - var(--project-y) - var(--project-h) * 100%) var(--project-x) round 10px);
+    transform:scale(.96)
+  }
+  18%,28%{
+    opacity:1;
+    clip-path:inset(var(--project-y) calc(100% - var(--project-x) - var(--project-w) * 100%) calc(100% - var(--project-y) - var(--project-h) * 100%) var(--project-x) round 10px);
+    transform:scale(.98)
+  }
+  100%{
+    opacity:1;
+    clip-path:inset(0% 0% 0% 0% round 0px);
+    transform:scale(1)
+  }
+}
+@media(prefers-reduced-motion:reduce){.integrated-world.is-projecting{animation:projection-fade .3s ease both}}
+@keyframes projection-fade{from{opacity:0}to{opacity:1}}
+.secret-ending{min-height:100dvh;display:grid;place-items:center;position:relative;overflow:hidden;padding:60px 20px;background:radial-gradient(ellipse at center,#482b41,#1b1525 66%,#100d18);color:#fff4e7;text-align:center}
+.secret-stars{position:absolute;inset:0;pointer-events:none;opacity:.3;background-image:radial-gradient(circle at 9% 30%,#fbe7bd 1px,transparent 2px),radial-gradient(circle at 79% 65%,#ffe6f3 1px,transparent 2px);background-size:237px 183px,201px 273px}
+.secret-card{position:relative;width:min(100%,620px);font-family:Georgia,serif}
+.secret-kicker{text-transform:uppercase;letter-spacing:.25em;font-size:11px;color:#dfb1c5;margin-bottom:24px}
+.secret-card h1{font-weight:400;font-size:clamp(36px,6vw,64px);line-height:1.1}
+.secret-card p{font-size:16px;line-height:1.65;color:#e3c5cf;margin:20px auto}
+.secret-play{margin:12px auto;display:grid;place-items:center;border-radius:50%;width:78px;height:78px;background:#a85e77;color:white;box-shadow:0 0 45px #dc96b157;border:1px solid #f7c3cb;cursor:pointer;font-size:26px}
+.secret-card .secret-status{font-size:13px;opacity:.8}
+.secret-finish{animation:secret-reveal .7s ease both}.secret-finish h2{font-size:29px;font-weight:400}
+.secret-finish button{cursor:pointer;background:#f4c7c7;padding:12px 22px;border-radius:99px;color:#442838}
+.secret-back{display:block;color:#dfb9c9;text-decoration:underline;font-size:12px;margin-top:26px}
+@keyframes secret-reveal{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.secret-finish{animation:none}}
+
+/* Final voice surprise: vintage cassette recorder */
+.voice-recorder{width:min(100%,340px);margin:24px auto 12px;padding:18px 22px;border-radius:22px;background:linear-gradient(145deg,#f7d8d7,#bd8397);color:#593849;box-shadow:0 20px 50px #09051188,inset 0 1px 3px #fff8;font-family:Georgia,serif;box-sizing:border-box}
+.rec-brand{display:flex;justify-content:space-between;font-size:11px;letter-spacing:2px;margin-bottom:12px}
+.rec-brand span{font-size:9px;letter-spacing:1px}
+.cassette{border:2px solid #936578;border-radius:12px;padding:10px;background:linear-gradient(#fbe8e1,#e9b8bf);box-shadow:inset 0 0 12px #9d60784d}
+.cassette-label{font-style:italic;font-size:14px;display:flex;justify-content:space-between}
+.cassette-label small{font:10px sans-serif}
+.tape-window{height:76px;margin:8px 0;display:flex;align-items:center;justify-content:center;gap:5px;background:#4a3440;border:5px solid #bd8795;border-radius:9px;overflow:hidden}
+.tape-reel{position:relative;width:55px;height:55px;flex:none;border:7px dashed #e9c5b5;border-radius:50%;box-sizing:border-box;background:#30232c;animation:tape-rotate 2.2s linear infinite;animation-play-state:paused}
+.tape-reel:after{content:"";position:absolute;inset:11px;z-index:1;background:#30232c;border:3px solid #f5d7c7;border-radius:50%}
+.tape-reel i{position:absolute;left:50%;top:0;width:2px;height:100%;margin-left:-1px;background:#e9c5b5;transform-origin:center}
+.tape-reel i:nth-child(2){transform:rotate(60deg)}.tape-reel i:nth-child(3){transform:rotate(120deg)}
+.voice-recorder.is-playing .tape-reel{animation-play-state:running}
+.tape-strip{width:42px;height:8px;background:#211820;border-top:1px solid #98727b;border-bottom:1px solid #98727b}
+.cassette-foot{text-align:center;font-size:10px;letter-spacing:3px}
+.rec-progress{height:3px;background:#976a7955;margin:14px 0 8px;border-radius:3px;overflow:hidden}
+.rec-progress>div{height:100%;background:#9a405f;transition:width .2s}
+.rec-controls{display:flex;align-items:center;justify-content:center;gap:12px;font:10px sans-serif;letter-spacing:1px}
+.rec-led{width:7px;height:7px;border-radius:50%;background:#805968}
+.is-playing .rec-led{background:#fff2c0;box-shadow:0 0 10px #ffefad}
+.voice-recorder .secret-play{width:44px;height:44px;margin:0;border-radius:8px;background:#79485d;color:#fff0e7;box-shadow:0 3px #563244;font-size:19px}
+.voice-recorder .secret-play:active{transform:translateY(3px);box-shadow:none}
+@keyframes tape-rotate{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.tape-reel{animation:none!important}}
+@media(max-width:480px){
+  .secret-ending{padding:40px 16px}
+  .voice-recorder{padding:14px 16px}
+  .secret-card p{font-size:15px}
+}
